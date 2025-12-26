@@ -1,3 +1,4 @@
 # KOKUAirLine
-Global In 2025 IT 2nd Team A (글로벌인 2025 IT 2기 A팀)
-Replica I made because I wanted to refact
+This project was originally developed by Team A of the 2nd IT Program at GlobalIn in 2025.
+This repository is a copy created for study purposes, specifically to practice refactoring.
+The goal of this project is to build an airline ticket reservation website.
