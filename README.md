@@ -1,6 +1,165 @@
-# KOKUAirLine
-This project was originally developed by Team A of the 2nd IT Program at GlobalIn in 2025.
+# KOKU Airline Reservation System
 
-This repository is a copy created for study purposes, specifically to practice refactoring.
+## 1. 프로젝트 소개
 
-The goal of this project is to build an airline ticket reservation website.
+* 개발 기간: 2025.06.05 ~ 2025.07.04
+* 팀 인원: 6명
+* 프로젝트 형태: 교육 과정 팀 프로젝트
+* 프로젝트 목적: 항공편 검색부터 예약 확인까지 이어지는 항공권 예약 흐름 구현
+
+본 저장소는 2025년 팀 프로젝트 결과물을 개인 포트폴리오 정리와 코드 분석을 위해 복제한 저장소입니다.
+프로젝트 전체 기능과 개인 담당 영역을 구분해 작성했습니다.
+
+## 2. 주요 기능
+
+* 회원가입 및 로그인
+* 항공편 검색 및 운임 확인
+* 성인·소아·유아 인원 선택
+* 탑승자 및 여권 정보 입력
+* 예약별 운임 정보 및 결제 상태 저장
+* 예약 목록 및 상세 조회
+* 예약 목록 기반 온라인 체크인 진입 및 탑승권 확인
+* 공지사항 화면 및 면세 상품 조회
+
+## 3. 서비스 흐름
+
+항공편 검색  
+→ 항공편 및 운임 선택  
+→ 탑승자·여권 정보 입력  
+→ 예약·여권·결제 정보 저장  
+→ 예약 확인  
+→ 온라인 체크인 화면 진입 및 탑승권 확인
+
+## 4. 기술 스택
+
+### Backend
+
+* Java 21
+* Spring Boot 3.5.0
+* Spring Data JPA
+* Maven
+
+### Frontend
+
+* JSP
+* JSTL
+* HTML
+* CSS
+* JavaScript
+* jQuery
+
+### Database
+
+* Oracle Database
+
+## 5. 담당 영역
+
+* 성인·소아·유아 인원에 따른 탑승자 입력 화면 구현
+* JSP와 JavaScript 기반 탑승자·여권 정보 입력 검증
+* `Reservation`, `PassportInfo`, `PaymentInfo` 데이터 모델 및 연관관계 구성
+* 출발편·귀국편 예약 정보 저장
+* 예약별 운임 및 결제 상태 저장
+* 예약 확인 페이지 구현
+
+## 6. 주요 구현 내용
+
+### 6.1 탑승자 및 여권 정보 입력
+
+성인·소아·유아 인원 수에 따라 탑승자 입력 폼을 동적으로 표시했습니다.
+JSP와 JavaScript를 활용해 다음 항목에 대한 클라이언트 측 입력 검증을 구현했습니다.
+
+* 탑승자 유형별 생년월일 범위
+* 영문 이름 형식
+* 여권번호 형식
+* 여권 만료일 범위
+* 국적 및 발행국 필수 입력
+* 전화번호 형식 및 필수값 입력
+
+### 6.2 예약·여권·결제 정보 저장
+
+사용자가 선택한 항공편과 입력한 탑승자·여권 정보를 기반으로 다음 데이터를 저장했습니다.
+
+* `Reservation`: 항공편, 예약자, 탑승 인원, 좌석 등급
+* `PassportInfo`: 탑승자 및 여권 정보
+* `PaymentInfo`: 항공편별 운임 및 결제 상태
+
+`PassportInfo`와 `PaymentInfo`가 각각 `Reservation`을 참조하는 단방향 JPA 연관관계로 구성했습니다.
+
+## 7. 주요 도메인
+
+* `UserInfo`: 회원 정보
+* `AirportInfo`: 공항 정보
+* `FlightInfo`: 항공편 정보
+* `Reservation`: 예약 정보
+* `PassportInfo`: 탑승자 및 여권 정보
+* `PaymentInfo`: 예약 운임 및 결제 정보
+* `InFlightMeal`: 기내식 정보
+
+## 8. 현재 실행 상태
+
+본 프로젝트는 기존 교육 환경의 Oracle Database 설정과 초기 데이터에 의존합니다.
+현재 저장소는 별도의 데이터베이스 설정과 초기 데이터 준비 없이 정상 실행되지 않을 수 있으며, 당시 프로젝트 구조와 구현 내용을 정리하는 포트폴리오 용도로 유지하고 있습니다.
+
+## 9. 현재 관점에서 본 개선점
+
+* JSP 기반 화면과 백엔드의 강한 결합
+* 세션을 직접 관리하는 인증 구조
+* 클라이언트 중심의 입력값 검증
+* 예약·결제·여권 정보 저장 흐름의 트랜잭션 경계 보완 필요
+* 좌석 재고 차감 과정의 동시성 제어 로직 보완 필요
+* 핵심 비즈니스 로직에 대한 체계적인 테스트 보완 필요
+* 교육 환경에 의존하는 실행 및 배포 구조 개선 필요
+
+## 10. 리뉴얼 프로젝트
+
+기존 프로젝트를 현재 관점에서 다시 분석하고, 확인된 한계를 개선하기 위한 새로운 항공예약 시스템을 개발할 예정입니다.
+
+### 10.1 주요 개선 목표
+
+* JSP 기반 서버 사이드 렌더링에서 React와 REST API 구조로 전환
+* Spring Security 기반 인증 및 권한 관리
+* 클라이언트와 서버 양쪽의 입력값 검증
+* 예약·탑승자·결제 정보 저장 흐름의 트랜잭션 구조 개선
+* 좌석 재고 동시성 제어
+* 단위·통합·동시성 테스트 작성
+* Docker 및 AWS 기반 배포 환경 구성
+
+### 10.2 백엔드 설계 방향
+
+리뉴얼 프로젝트는 도메인별 패키지 구성과 3-Layer Architecture를 기반으로 설계할 예정입니다.
+
+```text
+Client
+  ↓ REST API
+Controller
+  ↓
+Service
+  ↓
+Repository
+  ↓
+Database
+```
+
+각 계층의 책임은 다음과 같이 구분합니다.
+
+* Controller: HTTP 요청·응답 처리 및 요청값 검증
+* Service: 유스케이스 처리 및 트랜잭션 관리
+* Repository: 데이터베이스 접근
+* Entity: 핵심 비즈니스 규칙과 상태 변경
+* DTO: API 요청·응답 데이터 전달
+
+### 10.3 기존 프로젝트와 리뉴얼 방향
+
+| 구분 | 기존 프로젝트 | 리뉴얼 프로젝트 |
+|---|---|---|
+| 화면 구성 | JSP 서버 사이드 렌더링 | React 기반 SPA |
+| 서버 통신 | Spring MVC 화면 반환 | REST API |
+| 인증 | 세션 직접 관리 | Spring Security 기반 인증 |
+| 백엔드 구조 | Controller·Service·Repository 계층 사용 | 계층별 책임을 명확히 한 3-Layer Architecture |
+| 입력 검증 | JavaScript 중심 | 클라이언트·서버 이중 검증 |
+| 예약 처리 | 예약·여권·결제 정보의 기본 저장 흐름 | 트랜잭션 및 상태 전이 관리 |
+| 좌석 재고 | 별도의 동시성 제어 로직 미적용 | 비관적 락 기반 동시성 제어 |
+| 테스트 | 일부 데이터·통합 테스트 | 단위·통합·동시성 테스트 |
+| 배포 | 교육 환경 의존 | Docker 및 AWS 배포 |
+
+리뉴얼 프로젝트 저장소가 준비되면 이 위치에 링크를 추가할 예정입니다.
